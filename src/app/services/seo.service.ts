@@ -9,6 +9,8 @@ export interface PageSeo {
   path: string;
   image?: string;
   type?: 'website' | 'article';
+  /** Extra structured data for this page only. */
+  jsonLd?: object;
 }
 
 const SITE_URL = 'https://brandif.co.uk';
@@ -41,6 +43,17 @@ export class SeoService {
     this.meta.updateTag({ name: 'twitter:image', content: image });
 
     this.setCanonical(url);
+    this.setJsonLd(page.jsonLd);
+  }
+
+  private setJsonLd(data?: object) {
+    this.document.getElementById('page-jsonld')?.remove();
+    if (!data) return;
+    const script = this.document.createElement('script');
+    script.id = 'page-jsonld';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(data).replace(/</g, '\\u003c');
+    this.document.head.appendChild(script);
   }
 
   private absoluteUrl(path: string): string {

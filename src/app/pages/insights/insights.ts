@@ -38,7 +38,7 @@ export class InsightsComponent {
     category: 'AI & Automation',
     author: 'Dr Said Dirie',
     date: 'Jan 28, 2026',
-    image: 'images/insights-hero.png',
+    image: 'images/insights-hero.webp',
     readTime: '3'
   };
 
@@ -50,7 +50,7 @@ export class InsightsComponent {
       category: 'eCommerce',
       author: 'Dr Said Dirie',
       date: 'Jan 25, 2026',
-      image: 'images/ecommerce-hero.png',
+      image: 'images/ecommerce-hero.webp',
       readTime: '2'
     },
     {
@@ -60,7 +60,7 @@ export class InsightsComponent {
       category: 'Marketing Strategy',
       author: 'Dr Said Dirie',
       date: 'Jan 22, 2026',
-      image: 'images/ppc-hero.png',
+      image: 'images/ppc-hero.webp',
       readTime: '3'
     },
     {
@@ -70,7 +70,7 @@ export class InsightsComponent {
       category: 'SEO',
       author: 'Dr Said Dirie',
       date: 'Jan 18, 2026',
-      image: 'images/seo-hero.png',
+      image: 'images/seo-hero.webp',
       readTime: '2'
     },
     {
@@ -80,7 +80,7 @@ export class InsightsComponent {
       category: 'AI & Automation',
       author: 'Dr Said Dirie',
       date: 'Jan 15, 2026',
-      image: 'images/consultancy-hero.png',
+      image: 'images/consultancy-hero.webp',
       readTime: '2'
     }
   ];
