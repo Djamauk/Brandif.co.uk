@@ -30,7 +30,7 @@ export class ContactComponent {
     },
     {
       question: 'Can you work with clients outside Greater London?',
-      answer: 'Absolutely. We work with clients throughout the UK and internationally.'
+      answer: 'Absolutely. We work remotely with businesses in the US and other countries.'
     }
   ];
 

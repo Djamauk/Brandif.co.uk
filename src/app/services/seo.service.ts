@@ -28,7 +28,7 @@ export class SeoService {
     this.meta.updateTag({ name: 'description', content: page.description });
 
     this.meta.updateTag({ property: 'og:site_name', content: 'Brandif' });
-    this.meta.updateTag({ property: 'og:locale', content: 'en_GB' });
+    this.meta.updateTag({ property: 'og:locale', content: 'en_US' });
     this.meta.updateTag({ property: 'og:type', content: page.type ?? 'website' });
     this.meta.updateTag({ property: 'og:title', content: page.title });
     this.meta.updateTag({ property: 'og:description', content: page.description });
