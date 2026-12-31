@@ -81,11 +81,11 @@ import { Component } from '@angular/core';
                   <div class="space-y-2">
                     <label class="text-xs font-black text-slate-400 uppercase tracking-widest pl-4">Approximate Budget *</label>
                     <select class="w-full px-6 py-4 rounded-2xl bg-white dark:bg-white/5 border border-transparent focus:border-indigo-500 outline-none transition-all font-bold text-slate-900 dark:text-white appearance-none">
-                      <option>Under £5,000</option>
-                      <option>£5,000 - £10,000</option>
-                      <option>£10,000 - £25,000</option>
-                      <option>£25,000 - £50,000</option>
-                      <option>£50,000+</option>
+                      <option>Under $5,000</option>
+                      <option>$5,000 - $10,000</option>
+                      <option>$10,000 - $25,000</option>
+                      <option>$25,000 - $50,000</option>
+                      <option>$50,000+</option>
                     </select>
                   </div>
                 </div>

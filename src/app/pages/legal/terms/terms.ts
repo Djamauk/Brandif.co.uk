@@ -116,7 +116,7 @@ export class TermsComponent {
       id: 'payment',
       title: 'Fees and Payment',
       content: `
-        <p><strong>Pricing:</strong> Fees are as quoted in proposals or agreements. Prices are in British Pounds (GBP) and exclude VAT unless stated.</p>
+        <p><strong>Pricing:</strong> Fees are as quoted in proposals or agreements. Prices are in US Dollars (USD) and exclude any applicable taxes unless stated.</p>
         <ul class="space-y-4">
           <li><strong>Deposits:</strong> Typically 30-50% to commence work.</li>
           <li><strong>Milestones:</strong> Payments as outlined in project agreements.</li>
