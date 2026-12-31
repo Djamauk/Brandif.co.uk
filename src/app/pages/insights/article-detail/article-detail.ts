@@ -16,6 +16,12 @@ interface Article {
   content: string;
 }
 
+/** 'Jan 28, 2026' -> '2026-01-28', independent of the build machine's time zone. */
+function isoDate(text: string): string {
+  const d = new Date(`${text} 12:00 UTC`);
+  return d.toISOString().slice(0, 10);
+}
+
 @Component({
   selector: 'app-article-detail',
   templateUrl: './article-detail.html',
@@ -32,7 +38,7 @@ export class ArticleDetailComponent implements OnInit {
       role: 'Founder, Brandif',
       date: 'Jan 28, 2026',
       readTime: '3',
-      image: 'images/insights-hero.png',
+      image: 'images/insights-hero.webp',
       excerpt: 'Explore the revolutionary shift as businesses adopt AI voice technology to provide 24/7 support...',
       bio: 'Founder of Brandif, a London digital agency specialising in AI chatbots, AI voice agents and website design.',
       content: `
@@ -77,7 +83,7 @@ export class ArticleDetailComponent implements OnInit {
       role: 'Founder, Brandif',
       date: 'Jan 25, 2026',
       readTime: '2',
-      image: 'images/ecommerce-hero.png',
+      image: 'images/ecommerce-hero.webp',
       excerpt: 'A comprehensive comparison of Shopify, WooCommerce, and Custom solutions for growth.',
       bio: 'Founder of Brandif, a London digital agency specialising in AI chatbots, AI voice agents and website design.',
       content: `
@@ -123,7 +129,7 @@ export class ArticleDetailComponent implements OnInit {
       role: 'Founder, Brandif',
       date: 'Jan 22, 2026',
       readTime: '3',
-      image: 'images/ppc-hero.png',
+      image: 'images/ppc-hero.webp',
       excerpt: 'Understanding the balance between immediate results and long-term sustainability.',
       bio: 'Founder of Brandif, a London digital agency specialising in AI chatbots, AI voice agents and website design.',
       content: `
@@ -165,7 +171,7 @@ export class ArticleDetailComponent implements OnInit {
       role: 'Founder, Brandif',
       date: 'Jan 18, 2026',
       readTime: '2',
-      image: 'images/seo-hero.png',
+      image: 'images/seo-hero.webp',
       excerpt: 'Analyze the latest search algorithm updates and authority factors.',
       bio: 'Founder of Brandif, a London digital agency specialising in AI chatbots, AI voice agents and website design.',
       content: `
@@ -202,7 +208,7 @@ export class ArticleDetailComponent implements OnInit {
       role: 'Founder, Brandif',
       date: 'Jan 15, 2026',
       readTime: '2',
-      image: 'images/consultancy-hero.png',
+      image: 'images/consultancy-hero.webp',
       excerpt: 'Breaking down the financial impact and efficiency gains of support bots.',
       bio: 'Founder of Brandif, a London digital agency specialising in AI chatbots, AI voice agents and website design.',
       content: `
@@ -257,7 +263,31 @@ export class ArticleDetailComponent implements OnInit {
             title: `${found.title} | Brandif`,
             description: description || `${found.title}, an article by Brandif.`,
             path: `/insights/${found.id}`,
-            type: 'article'
+            type: 'article',
+            image: `https://brandif.co.uk/${found.image}`,
+            jsonLd: {
+              '@context': 'https://schema.org',
+              '@graph': [
+                {
+                  '@type': 'BlogPosting',
+                  headline: found.title,
+                  description,
+                  image: `https://brandif.co.uk/${found.image}`,
+                  datePublished: isoDate(found.date),
+                  author: { '@type': 'Person', name: found.author },
+                  publisher: { '@id': 'https://brandif.co.uk/#organization' },
+                  mainEntityOfPage: `https://brandif.co.uk/insights/${found.id}/`
+                },
+                {
+                  '@type': 'BreadcrumbList',
+                  itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://brandif.co.uk/' },
+                    { '@type': 'ListItem', position: 2, name: 'Insights', item: 'https://brandif.co.uk/insights/' },
+                    { '@type': 'ListItem', position: 3, name: found.title }
+                  ]
+                }
+              ]
+            }
           });
           this.relatedArticles = this.allArticles
             .filter(a => a.id !== id)

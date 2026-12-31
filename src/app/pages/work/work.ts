@@ -16,17 +16,17 @@ export class WorkComponent {
     {
       title: 'AI Transformation',
       category: 'AI Solutions',
-      image: 'images/ai-chatbot-hero.png'
+      image: 'images/ai-chatbot-hero.webp'
     },
     {
       title: 'eCommerce Scaling',
       category: 'eCommerce',
-      image: 'images/ecommerce-hero.png'
+      image: 'images/ecommerce-hero.webp'
     },
     {
       title: 'Global SEO Success',
       category: 'SEO',
-      image: 'images/seo-hero.png'
+      image: 'images/seo-hero.webp'
     }
   ];
 
