@@ -66,49 +66,19 @@ import { Component } from '@angular/core';
 
             </div>
 
-            <!-- Calendar Integration Placeholder -->
+            <!-- Booking -->
             <div data-aos="fade-left" class="lg:sticky lg:top-40">
                <div class="p-4 md:p-8 rounded-[4rem] bg-slate-900 shadow-2xl space-y-8 relative overflow-hidden group">
                   <!-- Abstract Decor -->
                   <div class="absolute -top-20 -right-20 w-60 h-60 bg-brand-primary/20 rounded-full blur-[80px]"></div>
                   
-                  <!-- Placeholder UI -->
-                  <div class="relative z-10 space-y-8 min-h-[500px] flex flex-col">
-                    <div class="flex items-center justify-between border-b border-white/10 pb-6">
-                        <div>
-                            <h4 class="font-black text-white text-xl">Discovery Session</h4>
-                            <p class="text-white/50 text-xs">30 mins • Video Call</p>
-                        </div>
-                        <div class="px-4 py-2 rounded-full bg-white/10 text-white text-[10px] font-black uppercase tracking-widest">Available Now</div>
+                  <div class="relative z-10 space-y-8 text-center py-10">
+                    <div>
+                        <h4 class="font-black text-white text-2xl">Discovery Session</h4>
+                        <p class="text-white/60 text-sm mt-2">30 mins • Google Meet</p>
                     </div>
-                    
-                    <!-- Simulating a Calendar -->
-                    <div class="grid grid-cols-7 gap-2">
-                       <div *ngFor="let day of ['M','T','W','T','F','S','S']" class="text-center text-[10px] font-black text-white/30">{{day}}</div>
-                       <div *ngFor="let i of range(31)" class="aspect-square flex items-center justify-center rounded-lg text-sm font-bold transition-colors"
-                            [class.text-white]="i+1 > 5" [class.text-white/20]="i+1 <= 5"
-                            [class.bg-brand-primary]="i+1 === 12" [class.hover:bg-white/10]="i+1 > 5 && i+1 !== 12">
-                          {{i+1}}
-                       </div>
-                    </div>
-
-                    <div class="space-y-4 pt-8 mt-auto">
-                        <p class="text-center text-xs font-bold text-white/50">Select a time (GMT)</p>
-                        <div class="grid grid-cols-2 gap-3">
-                           <button *ngFor="let time of ['10:00 AM', '11:30 AM', '2:00 PM', '4:30 PM']" class="py-3 rounded-xl border border-white/10 text-white text-xs font-black hover:bg-brand-primary hover:border-brand-primary transition-all">
-                             {{time}}
-                           </button>
-                        </div>
-                    </div>
-                  </div>
-
-                  <!-- Overlay indicating real tool placeholder -->
-                  <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center text-center p-12 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <div class="space-y-4">
-                        <svg class="w-12 h-12 text-brand-primary mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-                        <h4 class="text-white font-black">Calendar Integration</h4>
-                        <p class="text-white/60 text-sm">Replace this placeholder with your Calendly, HubSpot, or SavvyCal embed code.</p>
-                      </div>
+                    <p class="text-white/70 text-sm">Pick a time that suits you. Times show in your own time zone.</p>
+                    <a href="https://calendar.app.google/pWg7EfSowFbxD1yH8" target="_blank" rel="noopener" class="inline-block px-8 py-4 rounded-full bg-brand-primary text-white text-sm font-black">Choose a time</a>
                   </div>
                </div>
                
@@ -146,6 +116,4 @@ export class BookConsultationComponent {
     "Rough timeline expectations",
     "Approximate budget range"
   ];
-
-  range(n: number) { return Array(n).fill(0).map((x, i) => i); }
 }
